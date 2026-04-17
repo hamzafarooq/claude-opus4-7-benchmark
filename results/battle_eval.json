@@ -1,0 +1,198 @@
+{
+  "run_at": "2026-04-17T14:40:26.319781",
+  "eval_model": "claude-opus-4-7",
+  "dimensions": [
+    "completeness",
+    "actionability",
+    "pm_accuracy",
+    "business_reasoning",
+    "clarity"
+  ],
+  "tasks": [
+    {
+      "id": "prd_brief",
+      "name": "PRD from a 1-Sentence Brief",
+      "skill": "Requirements Writing",
+      "eval": {
+        "dimensions": {
+          "completeness": {
+            "score_a": 9,
+            "score_b": 6,
+            "reasoning": "Response A includes all requested elements fully, including a complete risks section with impact ratings. Response B is truncated mid-sentence in the risks section ('Negative s'), leaving the document incomplete."
+          },
+          "actionability": {
+            "score_a": 9,
+            "score_b": 7,
+            "reasoning": "Response A provides concrete targets, effort estimate, dependencies, and target release \u2014 immediately usable by a PM. Response B has solid specifics (14-day expiry, reCAPTCHA, CSV export) but its truncation undermines immediate usability."
+          },
+          "pm_accuracy": {
+            "score_a": 9,
+            "score_b": 8,
+            "reasoning": "Both apply user story format correctly and use standard PRD structure. Response A's metrics are more rigorous (deliverability, completion rate) while B's ICP-match metric is thoughtful but harder to measure objectively."
+          },
+          "business_reasoning": {
+            "score_a": 9,
+            "score_b": 8,
+            "reasoning": "Response A explicitly addresses GDPR/CCPA compliance, white-glove CS routing for high-value accounts, and stakeholder coordination. Response B shows good commercial awareness (tiered 'skip the line', CRM integration deferral) but is less comprehensive on compliance."
+          },
+          "clarity": {
+            "score_a": 9,
+            "score_b": 6,
+            "reasoning": "Response A uses well-formatted tables for goals, metrics, and risks, making it highly scannable. Response B uses reasonable structure but the mid-sentence truncation is a significant clarity failure for a final deliverable."
+          }
+        },
+        "overall_winner": "Opus 4.6",
+        "overall_reasoning": "Response A delivers a complete, polished PRD with tables, compliance awareness, effort estimates, and dependencies \u2014 ready to circulate to stakeholders. Response B has strong content choices (unique signup links, ICP-match metric, explicit v1/v2 scoping) but is truncated mid-risk, which is a critical failure for a PRD deliverable. Completeness and presentation tip the balance clearly to A.",
+        "standout_moment": "Response A proactively flagged GDPR/CCPA consent and data retention as a launch blocker \u2014 a detail a real PM would thank you for \u2014 while Response B literally cut off mid-risk statement."
+      }
+    },
+    {
+      "id": "backlog_prioritization",
+      "name": "Backlog Prioritization",
+      "skill": "Prioritization & Strategy",
+      "eval": {
+        "dimensions": {
+          "completeness": {
+            "score_a": 4,
+            "score_b": 8,
+            "reasoning": "Response A is visibly cut off mid-sentence on the final feature (RBAC) and never provides the final ranking or top 2 explanation \u2014 a critical omission. Response B completes the scoring, provides a ranking, and explains top picks (though #2 explanation also truncates slightly)."
+          },
+          "actionability": {
+            "score_a": 3,
+            "score_b": 8,
+            "reasoning": "Response A cannot be used as-is \u2014 no final ranking, no top 2 explanation. Response B delivers a clear ranked list and actionable rationale a PM could present in a prioritization meeting."
+          },
+          "pm_accuracy": {
+            "score_a": 8,
+            "score_b": 6,
+            "reasoning": "Response A applies RICE rigorously with well-calibrated scores and clear definitions per feature. Response B has a visible math/ranking error it had to self-correct mid-table, and some scores (e.g., Slack integration only impact 1, reach 350) feel under-calibrated for a B2B SaaS context."
+          },
+          "business_reasoning": {
+            "score_a": 8,
+            "score_b": 7,
+            "reasoning": "Response A shows deeper contextual framing (competitor landscape, buyer vs. user distinction, Series A stage implications) in its intro and per-feature rationales. Response B has solid reasoning in its top 2 explanation (activation levers, RBAC unblocking enterprise seats) but less depth per feature."
+          },
+          "clarity": {
+            "score_a": 7,
+            "score_b": 8,
+            "reasoning": "Response A has clean per-feature tables but is incomplete, hurting scannability of the overall decision. Response B's consolidated scoring table and ranking are easier to scan, though the mid-table self-correction is awkward."
+          }
+        },
+        "overall_winner": "Opus 4.7",
+        "overall_reasoning": "Despite Response A having more rigorous per-feature reasoning and better-calibrated RICE scores, it is truncated before delivering the final ranking or top 2 explanation \u2014 which were explicitly requested. Response B, while less analytically deep and marred by a visible ranking error, actually completes the task with a ranked list and a compelling explanation of the top pick. For a PM task, a complete-but-imperfect answer beats a rigorous-but-unfinished one.",
+        "standout_moment": "Response A reads like the better analysis but dies mid-sentence, while Response B ships a working answer with a visible 'oops, let me re-rank' correction \u2014 a reminder that in PM work, a shipped v1 beats an unshipped v2."
+      }
+    },
+    {
+      "id": "exec_rewrite",
+      "name": "Tech Spec \u2192 Exec Summary",
+      "skill": "Communication & Stakeholder Management",
+      "eval": {
+        "dimensions": {
+          "completeness": {
+            "score_a": 9,
+            "score_b": 9,
+            "reasoning": "Both cover the three key business angles: performance gain, scalability unlock, and maintenance cost. Neither omits anything critical."
+          },
+          "actionability": {
+            "score_a": 8,
+            "score_b": 9,
+            "reasoning": "Both are ready-to-present, but B's '6x snappier' and explicit seconds-to-seconds comparison gives a VP a more immediately graspable, quotable framing."
+          },
+          "pm_accuracy": {
+            "score_a": 8,
+            "score_b": 9,
+            "reasoning": "Both correctly translate technical details into business language. B more explicitly frames the tradeoff (benefit vs. cost of delivery), which better mirrors exec-summary conventions."
+          },
+          "business_reasoning": {
+            "score_a": 8,
+            "score_b": 9,
+            "reasoning": "A mentions revenue/user growth linkage; B goes further by naming drop-off during peak usage, avoiding future overhauls, and explicitly labeling the 'Cost of delivery' tradeoff."
+          },
+          "clarity": {
+            "score_a": 9,
+            "score_b": 9,
+            "reasoning": "Both use bolded bullet leads and scannable structure. A has a header; B is tighter and punchier \u2014 effectively a wash."
+          }
+        },
+        "overall_winner": "Opus 4.7",
+        "overall_reasoning": "B edges out A by translating the latency improvement into a more intuitive '6x snappier' with concrete seconds, and by explicitly framing the maintenance window as 'Cost of delivery' \u2014 a classic exec tradeoff framing. A is solid and slightly more polished visually with its header, but B's business reasoning (drop-off during peak usage, avoiding future overhauls) is sharper for a non-technical VP.",
+        "standout_moment": "Opus 4.7 reframes an 800ms\u2192120ms latency drop as '6x snappier,' turning a technical metric into a number a VP can actually repeat in a board meeting."
+      }
+    },
+    {
+      "id": "user_research_synthesis",
+      "name": "User Research Synthesis",
+      "skill": "Customer Insight",
+      "eval": {
+        "dimensions": {
+          "completeness": {
+            "score_a": 9,
+            "score_b": 9,
+            "reasoning": "Both cover all three required elements thoroughly. B edges slightly with success metrics and a validation step, while A includes a parallel track for onboarding."
+          },
+          "actionability": {
+            "score_a": 8,
+            "score_b": 9,
+            "reasoning": "B provides a sequenced roadmap with timeframes (Week 1-2, 30/60/90 days), explicit success metrics, and clear format options \u2014 more decision-ready. A is concrete but less sequenced and lacks measurable outcomes."
+          },
+          "pm_accuracy": {
+            "score_a": 9,
+            "score_b": 8,
+            "reasoning": "A's JTBD follows the canonical 'When/Help me/So that' structure more cleanly and ties frequency/severity reasoning tightly to ranking. B's JTBD is solid but slightly more generic; both apply frameworks correctly."
+          },
+          "business_reasoning": {
+            "score_a": 8,
+            "score_b": 9,
+            "reasoning": "Both recognize churn risk and expansion impact. B goes further with explicit success metrics, validation interviews before building, and CS ticket load reduction \u2014 showing stronger commercial awareness."
+          },
+          "clarity": {
+            "score_a": 9,
+            "score_b": 9,
+            "reasoning": "Both are well-structured with headers, bullets, and evidence quotes. A uses color-coded severity indicators for visual scanning; B uses cleaner sequential phasing. Roughly equivalent."
+          }
+        },
+        "overall_winner": "Opus 4.7",
+        "overall_reasoning": "B wins on actionability and business reasoning by providing a phased roadmap with concrete timeframes (30/60/90 days), explicit success metrics (time-to-report, viewer seats activated), and a validation step before building. A has a slightly stronger JTBD structure and nice severity/frequency annotations, but B's output is more immediately executable as a quarterly plan.",
+        "standout_moment": "Opus 4.7 transforms synthesis into a sequenced quarterly roadmap with measurable success criteria, while Opus 4.6 delivers a sharper diagnostic but stops short of defining how to measure whether the fix worked."
+      }
+    },
+    {
+      "id": "launch_checklist",
+      "name": "Go-to-Market Launch Checklist",
+      "skill": "Launch & Execution",
+      "eval": {
+        "dimensions": {
+          "completeness": {
+            "score_a": 7,
+            "score_b": 6,
+            "reasoning": "Both responses are truncated mid-sentence, but A covers more ground (internal readiness, beta, sales enablement partially) with deeper detail. B touches more of the five required sections (internal, customer comms, sales) but also cuts off, and neither reaches support prep or success measurement fully."
+          },
+          "actionability": {
+            "score_a": 8,
+            "score_b": 9,
+            "reasoning": "B is more concrete with specific numbers (5%\u219225%\u2192100%, 15-20 beta users, 90-second demo, T-7 timing) and sharper owner tags at the start of each item. A is also actionable but slightly more verbose; B's items read more like a PM's actual task list."
+          },
+          "pm_accuracy": {
+            "score_a": 8,
+            "score_b": 8,
+            "reasoning": "Both apply sound GTM frameworks (phased rollout, beta cohorts, launch tiers, battlecards). B adds nuance like EU AI Act compliance and LLM cost monitoring; A emphasizes go/no-go quality gates and analytics instrumentation \u2014 both precise."
+          },
+          "business_reasoning": {
+            "score_a": 8,
+            "score_b": 9,
+            "reasoning": "B shows stronger commercial awareness: LLM runaway spend caps, enterprise CSM heads-up for security-sensitive buyers, segmented emails by persona, and AI disclosure for contracts. A covers margin/cost-per-summary and DPA/SOC2 well but less sharply on stakeholder segmentation."
+          },
+          "clarity": {
+            "score_a": 7,
+            "score_b": 9,
+            "reasoning": "B's upfront [Owner] tags make scanning far easier than A's trailing `Owner:` notation, and B's sections are tighter. A uses more nested structure which is informative but heavier to scan."
+          }
+        },
+        "overall_winner": "Opus 4.7",
+        "overall_reasoning": "B is more practical, scannable, and commercially sharp \u2014 with concrete specifics like LLM cost caps, EU AI Act disclosure, segmented email flows, and individual enterprise CSM outreach. A has more depth per item and stronger beta/quality-gate thinking, but its verbosity and trailing owner tags make it harder to use as a working checklist. Both truncated, but B covered more of the required sections before cutoff.",
+        "standout_moment": "B's inclusion of 'set usage caps to prevent runaway LLM spend' and enterprise CSM pre-notification shows the kind of real-world commercial instinct that separates a seasoned PM checklist from a generic launch template."
+      }
+    }
+  ]
+}

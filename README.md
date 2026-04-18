@@ -31,16 +31,28 @@ The `results/` folder contains the actual outputs and scores from the April 17, 
 
 ## Quality scorecard (April 17, 2026)
 
-Scored by Claude Opus 4.7 acting as independent judge. 1–10 per dimension.
+Scored by Claude Opus 4.7 acting as independent judge. Max 50 points per task (5 dimensions × 10).
 
-| Task | Winner | Completeness | Actionability | PM Accuracy | Biz Reasoning | Clarity |
-|---|---|---|---|---|---|---|
-| PRD Writing | **Opus 4.6** | 4.6: 9 / 4.7: 6 | 4.6: 9 / 4.7: 7 | 4.6: 9 / 4.7: 8 | 4.6: 9 / 4.7: 8 | 4.6: 9 / 4.7: 6 |
-| Backlog Prioritization | **Opus 4.7** | 4.6: 4 / 4.7: 8 | 4.6: 3 / 4.7: 8 | 4.6: 8 / 4.7: 6 | 4.6: 8 / 4.7: 7 | 4.6: 7 / 4.7: 8 |
-| Exec Summary | **Opus 4.7** | tie 9/9 | 4.6: 8 / 4.7: 9 | 4.6: 8 / 4.7: 9 | 4.6: 8 / 4.7: 9 | tie 9/9 |
-| User Research | **Opus 4.7** | tie 9/9 | 4.6: 8 / 4.7: 9 | 4.6: 9 / 4.7: 8 | 4.6: 8 / 4.7: 9 | tie 9/9 |
-| GTM Checklist | **Opus 4.7** | 4.6: 7 / 4.7: 6 | 4.6: 8 / 4.7: 9 | tie 8/8 | 4.6: 8 / 4.7: 9 | 4.6: 7 / 4.7: 9 |
-| **Avg** | **4.7 wins 4/5** | tie 7.6 | **4.7: 8.4** | **4.6: 8.4** | tie 8.3 | tie 8.2 |
+**Overall scores:**
+
+| Task | Opus 4.6 | Opus 4.7 | Winner |
+|---|---|---|---|
+| PRD Writing | 45 / 50 | 35 / 50 | **Opus 4.6** |
+| Backlog Prioritization | 30 / 50 | 37 / 50 | **Opus 4.7** |
+| Exec Summary | 42 / 50 | 45 / 50 | **Opus 4.7** |
+| User Research Synthesis | 43 / 50 | 44 / 50 | **Opus 4.7** |
+| GTM Launch Checklist | 38 / 50 | 41 / 50 | **Opus 4.7** |
+| **Total** | **198 / 250** | **202 / 250** | **Opus 4.7** |
+
+**By dimension (avg across all tasks):**
+
+| Dimension | Opus 4.6 | Opus 4.7 | Edge |
+|---|---|---|---|
+| Completeness | 7.6 | 7.6 | Tie |
+| Actionability | 7.2 | 8.4 | **Opus 4.7 +1.2** |
+| PM Framework Accuracy | 8.4 | 7.8 | **Opus 4.6 +0.6** |
+| Business Reasoning | 8.2 | 8.4 | Opus 4.7 +0.2 |
+| Clarity & Structure | 8.2 | 8.2 | Tie |
 
 **Key finding:** Opus 4.7 leads on Actionability (+1.2 avg). Opus 4.6 leads on PM Framework Accuracy (+0.6 avg). 4.6 won only the PRD task — because 4.7 hit its token limit and cut off mid-risk-section.
 
